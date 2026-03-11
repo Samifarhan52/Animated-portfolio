@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farhanulla | Full-Stack Architect & MCA Specialist</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --accent: #00f2fe; --violet: #7000ff; --bg: #000212; }
+        body { background: var(--bg); color: #fff; font-family: 'Space Grotesk', sans-serif; cursor: none; overflow-x: hidden; }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+        
+        #cursor-dot { width: 6px; height: 6px; background: var(--accent); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; }
+        #cursor-outline { width: 45px; height: 45px; border: 1px solid var(--accent); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.15s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+
+        .hud-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); opacity: 0.4; letter-spacing: 2px; }
+        
+        .glass { 
+            background: rgba(255, 255, 255, 0.01); 
+            backdrop-filter: blur(25px); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            perspective: 1000px;
+        }
+        .glass:hover { border-color: var(--accent); background: rgba(0, 242, 254, 0.02); transform: translateY(-10px); }
+        
+        .section { min-height: 100vh; display: flex; align-items: center; padding: 0 10%; position: relative; }
+        .reveal { opacity: 0; transform: translateY(50px); }
+        .neon-glow { text-shadow: 0 0 30px rgba(0, 242, 254, 0.6); }
+
+        ::-webkit-scrollbar { width: 2px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+    <div id="canvas-container"></div>
+
+    <div class="fixed top-10 left-10 z-50 hud-text"> <br> FARHAN_PORTFOLIO_2.0</div>
+    <div class="fixed top-10 right-10 z-50 hud-text text-right">MCA_SPECIALIST <br> SJU_UNIVERSITY_BLR</div>
+
+    <nav class="fixed bottom-10 left-1/2 -translate-x-1/2 glass px-10 py-5 rounded-full flex gap-10 z-50">
+        <a href="#hero" class="text-[10px] font-bold uppercase tracking-widest hover:text-cyan-400 transition nav-link">Entry</a>
+        <a href="#about" class="text-[10px] font-bold uppercase tracking-widest hover:text-cyan-400 transition nav-link">Identity</a>
+        <a href="#work" class="text-[10px] font-bold uppercase tracking-widest hover:text-cyan-400 transition nav-link">Projets</a>
+        <a href="#contact" class="text-[10px] font-bold uppercase tracking-widest hover:text-cyan-400 transition nav-link">Link</a>
+    </nav>
+
+    <main class="relative z-10">
+        <section id="hero" class="section">
+            <div class="max-w-5xl">
+                <div class="flex items-center gap-4 mb-8 reveal">
+                    <div class="w-10 h-[1px] bg-cyan-400"></div>
+                    <span class="hud-text text-cyan-400 font-bold">Lets Begin // HAND-CRAFTED_CODE</span>
+                </div>
+                <h1 class="text-[clamp(4rem,12vw,10rem)] font-black leading-[0.85] mb-8 tracking-tighter reveal">
+                    FULL-STACK <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500 neon-glow">ARCHITECT</span>
+                </h1>
+                <p class="text-2xl text-gray-400 max-w-3xl mb-12 font-light reveal leading-relaxed">
+                    Farhan: <span class="text-white">Freelancer</span>, <span class="text-white">Software Engineer</span>, and <span class="text-white">MCA student</span> building modern web applications, interactive websites, and clean digital experiences using <span class="text-cyan-400">Python</span>, <span class="text-cyan-400">Flask</span>, <span class="text-cyan-400">JavaScript</span>, and thoughtful <span class="text-violet-400">UI/UX design</span>.
+                </p>
+                
+                <div class="reveal">
+                    <a href="#work" class="px-10 py-5 border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-400/5 transition text-xs font-bold uppercase tracking-widest nav-link">Decrypt Archive</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="glass p-16 rounded-[40px] border-l-2 border-l-cyan-500 reveal">
+                    <h2 class="text-xs font-mono text-cyan-400 mb-6 tracking-[0.5em]">IDENTITY_PROFILE</h2>
+                    <h3 class="text-5xl font-bold mb-10 leading-tight">Mastery in <br> Scalable Logic.</h3>
+                    <p class="text-lg text-gray-400 leading-relaxed mb-6">
+                        I am currently pursuing my <span class="text-white font-bold">Master of Computer Applications (MCA)</span> at St. Joseph's University. My approach to freelancing is rooted in <strong>computational efficiency</strong> and <strong>high-performance rendering</strong>.
+                    </p>
+                    <p class="text-lg text-gray-400 leading-relaxed">
+                        I engineer custom digital architectures using <span class="text-cyan-400">Python Flask</span> for the core and <span class="text-violet-400">WebGL/Three.js</span> for the soul.
+                    </p>
+                </div>
+                <div class="space-y-12 reveal">
+                    <div><span class="text-6xl font-black text-white/5 block mb-2">01</span><h4 class="text-xl font-bold">Pure Code Integrity</h4><p class="text-gray-500 text-sm">Hand-written CSS and JS. Zero bloat. Maximum performance.</p></div>
+                    <div><span class="text-6xl font-black text-white/5 block mb-2">02</span><h4 class="text-xl font-bold">Architectural Depth</h4><p class="text-gray-500 text-sm">Building database schemas and backend routes that scale with your business.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="py-32 px-10 md:px-32">
+            <div class="mb-20 reveal">
+                <h2 class="text-7xl font-black tracking-tighter uppercase">Project_Nodes</h2>
+                <p class="hud-text text-cyan-500 mt-2">DEPLOYED_ASSETS // 2024 - 2026</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <a href="https://welift2026.onrender.com" target="_blank" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-cyan-500 mb-6 block uppercase tracking-widest">Logistics Engineering</span><h3 class="text-3xl font-bold mb-4 group-hover:text-cyan-400 transition-all">Welift</h3><p class="text-gray-400 text-sm leading-relaxed">Optimizing urban logistics through a custom-built mobility service platform. Focused on backend efficiency.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">RUN_SYSTEM_01 →</span>
+                </a>
+                <a href="https://sapna-home-needs.onrender.com" target="_blank" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-violet-500 mb-6 block uppercase tracking-widest">Retail Architecture</span><h3 class="text-3xl font-bold mb-4 group-hover:text-violet-400 transition-all">Sapna Home Needs</h3><p class="text-gray-400 text-sm leading-relaxed">A full-cycle inventory management platform for retail digital transformation.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">RUN_SYSTEM_02 →</span>
+                </a>
+                <a href="https://agrilink-1-av86.onrender.com" target="_blank" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-cyan-500 mb-6 block uppercase tracking-widest">Data Aggregation</span><h3 class="text-3xl font-bold mb-4 group-hover:text-cyan-400 transition-all">Agri Link Hub</h3><p class="text-gray-400 text-sm leading-relaxed">Connecting agricultural stakeholders through a centralized data node.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">RUN_SYSTEM_03 →</span>
+                </a>
+                <a href="#" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-gray-500 mb-6 block uppercase tracking-widest">BCA_GRAD_THESIS</span><h3 class="text-3xl font-bold mb-4 group-hover:text-white transition-all">Bike Rentals</h3><p class="text-gray-400 text-sm leading-relaxed">A complete rental ecosystem. Core logic for user authentication and booking.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">ACADEMIC_EXP →</span>
+                </a>
+                <a href="#" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-gray-500 mb-6 block uppercase tracking-widest">Freelance Deployment</span><h3 class="text-3xl font-bold mb-4 group-hover:text-white transition-all">Pet Shop Web</h3><p class="text-gray-400 text-sm leading-relaxed">Built customized interactive experience focusing on performance optimization.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">COMMERCIAL_DEPLOY →</span>
+                </a>
+                <a href="https://sfarhan-portfolio.onrender.com" target="_blank" class="glass p-10 h-[480px] flex flex-col justify-between group contact-node">
+                    <div><span class="text-[10px] font-mono text-gray-500 mb-6 block uppercase tracking-widest">Legacy Version</span><h3 class="text-3xl font-bold mb-4 group-hover:text-white transition-all">Old Portfolio</h3><p class="text-gray-400 text-sm leading-relaxed">The original version of my digital presence. Preserving the code journey.</p></div>
+                    <span class="text-[10px] font-mono text-gray-600">LEGACY_NODE →</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 w-full reveal">
+                <div><h2 class="text-6xl font-black mb-10 tracking-tighter">THE_ARSENAL</h2><p class="text-gray-400 text-xl max-w-lg mb-12 font-light">Tools built for raw power and total control.</p></div>
+                <div class="space-y-6">
+                    <div class="glass p-8 rounded-2xl flex justify-between border-r-2 border-cyan-500"><span class="font-bold text-lg">BACKEND_ENGINEERING</span><span class="font-mono text-cyan-400 text-xs uppercase">Python / Flask / PostgreSQL</span></div>
+                    <div class="glass p-8 rounded-2xl flex justify-between border-r-2 border-violet-500"><span class="font-bold text-lg">VISUAL_COMPUTATION</span><span class="font-mono text-violet-400 text-xs uppercase">JavaScript / Three.js / WebGL</span></div>
+                    <div class="glass p-8 rounded-2xl flex justify-between border-r-2 border-white"><span class="font-bold text-lg">MODERN_ARCHITECTURE</span><span class="font-mono text-gray-400 text-xs uppercase">React / Next.js / GSAP</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section justify-center text-center py-40">
+            <div class="reveal relative">
+                <div class="absolute inset-0 bg-cyan-500/5 blur-[120px] rounded-full scale-150 pointer-events-none"></div>
+                <h3 class="text-xs font-mono text-cyan-400 mb-6 tracking-[0.8em] uppercase">Connect_Terminal</h3>
+                <h2 class="text-[clamp(3rem,8vw,6rem)] font-black mb-16 tracking-tighter neon-glow leading-none">INITIATE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">TRANSMISSION</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+                    <a href="mailto:shaiksami@email.com" class="contact-node glass p-12 rounded-[30px] group relative overflow-hidden">
+                        <div class="relative z-10"><div class="text-[10px] font-mono text-gray-500 mb-4 group-hover:text-cyan-400 transition-colors uppercase tracking-widest">Protocol: SMTP</div><h4 class="text-2xl font-bold mb-2">EMAIL_ME</h4><p class="text-xs text-gray-500 font-mono">shaiksami@email.com</p></div>
+                    </a>
+                    <a href="https://github.com/shaiksami" target="_blank" class="contact-node glass p-12 rounded-[30px] group relative overflow-hidden">
+                        <div class="relative z-10"><div class="text-[10px] font-mono text-gray-500 mb-4 group-hover:text-violet-400 transition-colors uppercase tracking-widest">Protocol: GIT_SSH</div><h4 class="text-2xl font-bold mb-2">CORE_CODE</h4><p class="text-xs text-gray-500 font-mono">github.com/shaiksami</p></div>
+                    </a>
+                    <a href="https://linkedin.com/in/shaiksami" target="_blank" class="contact-node glass p-12 rounded-[30px] group relative overflow-hidden">
+                        <div class="relative z-10"><div class="text-[10px] font-mono text-gray-500 mb-4 group-hover:text-white transition-colors uppercase tracking-widest">Protocol: TCP_IP</div><h4 class="text-2xl font-bold mb-2">PROF_LINK</h4><p class="text-xs text-gray-500 font-mono">linkedin.com/in/shaiksami</p></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // System Sound Engine (Audio Context)
+        const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq = 400, type = 'sine', vol = 0.05) {
+            const osc = AudioCtx.createOscillator();
+            const gain = AudioCtx.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(freq, AudioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, AudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, AudioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(AudioCtx.destination);
+            osc.start(); osc.stop(AudioCtx.currentTime + 0.1);
+        }
+
+        // Reveal Logic
+        gsap.utils.toArray('.reveal').forEach(elem => {
+            gsap.fromTo(elem, { opacity: 0, y: 50 }, { 
+                opacity: 1, y: 0, duration: 1.2, 
+                scrollTrigger: { trigger: elem, start: "top 90%", toggleActions: "play none none reverse" }
+            });
+        });
+
+        // Magnetic Cursor
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0 });
+            gsap.to(outline, { x: e.clientX - 22, y: e.clientY - 22, duration: 0.15 });
+        });
+
+        // Interactions
+        document.querySelectorAll('a, .contact-node').forEach(elem => {
+            elem.addEventListener('mouseenter', (e) => {
+                playBeep(600, 'square', 0.02);
+                gsap.to(outline, { scale: 1.6, borderColor: '#00f2fe', backgroundColor: 'rgba(0, 242, 254, 0.05)', duration: 0.3 });
+            });
+            elem.addEventListener('mouseleave', () => {
+                gsap.to(outline, { scale: 1, backgroundColor: 'transparent', duration: 0.3 });
+            });
+            
+            if(elem.classList.contains('contact-node')) {
+                elem.addEventListener('mousemove', (e) => {
+                    const rect = elem.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width/2) / 10;
+                    const y = (e.clientY - rect.top - rect.height/2) / 10;
+                    gsap.to(elem, { rotateX: -y, rotateY: x, duration: 0.5 });
+                });
+                elem.addEventListener('mouseleave', () => gsap.to(elem, { rotateX: 0, rotateY: 0 }));
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/three_scene.js') }}"></script>
+</body>
+</html>
